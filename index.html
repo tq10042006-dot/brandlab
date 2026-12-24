@@ -38,10 +38,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.sb{justify-content:space-between}
 .stk{display:grid;gap:14px;align-content:start}
 /* thanh chạy thử */
-.demo{background:var(--deep);color:#fff;font-size:13px;padding:6px 16px}
-.demo>div{max-width:1200px;margin:auto;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}
-.demo button{min-height:32px;padding:3px 11px;border:1px solid #ffffff55;border-radius:99px;background:none;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
-.demo button[aria-pressed=true]{background:#fff;color:var(--deep)}.demo .end{margin-left:auto}
 /* đầu trang */
 header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 14px #27274955}
 header>div{max-width:1200px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:14px 20px}
@@ -65,7 +61,7 @@ nav.pill .n{position:absolute;top:-5px;right:-1px;min-width:18px;height:18px}
 header .tog{margin-left:auto}
 .ban{background:var(--lav);text-align:center;padding:9px 16px;font-size:14px;font-weight:600}
 @media(max-width:1020px){header>div{flex-wrap:wrap}nav.pill{order:3;width:100%;margin-inline:0}nav.pill a{max-width:none}header .sp{margin-left:auto}}
-@media(max-width:560px){.logo{width:128px}.who>span:first-child{display:none}header .tog a{padding-inline:12px;font-size:13px}.demo .end{margin-left:0}}
+@media(max-width:560px){.logo{width:128px}.who>span:first-child{display:none}header .tog a{padding-inline:12px;font-size:13px}}
 /* khối */
 .box{background:#fff;border-radius:18px;padding:20px;box-shadow:0 3px 12px #27274917;display:grid;gap:14px;align-content:start}
 .box.lav{background:var(--lav)}.box.mid{background:var(--mid)}.box.deep{background:var(--deep);color:#fff}.box.deep h2,.box.deep h3{color:#fff}
@@ -114,7 +110,7 @@ textarea{min-height:96px;resize:vertical}
 .err{color:var(--no);font-weight:600;font-size:14px}.deep .err,.auth .err{color:#FFC2C5}
 .drop{display:grid;place-items:center;gap:4px;text-align:center;border:2px dashed #7f7cc4;border-radius:14px;padding:20px 14px;cursor:pointer;font-size:14px;position:relative}
 .drop.mid{border-color:#fff}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.drop:hover,.drop.on{background:#ffffff33}
-.auth{min-height:calc(100vh - 46px);padding:28px 16px;display:grid;justify-items:center;align-content:start;gap:16px}
+.auth{min-height:100vh;padding:28px 16px;display:grid;justify-items:center;align-content:start;gap:16px}
 .auth .logo{color:#8F8CE0;justify-self:start;margin-left:clamp(0px,4vw,60px)}
 .auth form,.auth .panel{width:min(100%,440px);background:linear-gradient(#4a4975,#0d0c2e);border-radius:16px;padding:26px 24px;color:#fff;display:grid;gap:13px;box-shadow:0 8px 24px #27274966}
 .auth label.f{color:#fff}.auth form input{background:#ffffff12;color:#fff;border-color:#ffffff66}.auth form input::placeholder{color:#d0cef0}
@@ -165,7 +161,7 @@ footer{background:var(--navy);color:#D8D6F7;padding:26px 16px;font-size:14px}foo
 .tb .hd .chips button,.deep .chips button.ch{background:none;color:#fff;border-color:#ffffff88}
 .tb .hd .chips [aria-pressed=true],.deep .chips .ch[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
 .flt:not([open]){gap:0}
-@media(max-width:700px){.demo>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.demo span,.demo button{flex:none}.demo .end{margin-left:0}.cnt{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cnt b{font-size:20px}.chips:has(>a){flex-wrap:nowrap;overflow-x:auto}.chips>a{flex:none}}
+@media(max-width:700px){.cnt{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cnt b{font-size:20px}.chips:has(>a){flex-wrap:nowrap;overflow-x:auto}.chips>a{flex:none}}
 @media(max-width:760px){.stack td{overflow-wrap:anywhere}}
 /* bảng con (hộp thoại): nền đen cố định, chữ sáng; khối nền nhạt bên trong vẫn giữ chữ đậm */
 dialog{background:#121212;color:#F6F5FF}
@@ -228,9 +224,10 @@ optgroup{font-weight:700}option{font-weight:500}
 
 /* màn hình chào */
 .wel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.wel button{border:0;border-radius:14px;padding:16px 18px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;display:grid;gap:4px;transition:transform .15s,background .15s}.wel button:hover{background:#fff;transform:translateY(-2px)}.wel b{font:800 17px var(--alt);color:var(--navy)}.wel span{font-size:14px;color:var(--mute)}
+footer .lk{color:#fff;padding:0;font-size:14px}
 
 .ol.long{max-height:720px;overflow:auto}@media(max-width:860px){.ol.long{max-height:300px}}
-@media print{.demo,header,footer,.btn,form{display:none!important}body{background:#fff}}
+@media print{header,footer,.btn,form{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -381,7 +378,7 @@ function seed(){
   u(P,'ntk','Phạm Minh D','phamminhd','0900000013',{spec:'Bao bì & Ấn phẩm',bio:'Làm nhận diện đi kèm bao bì, hộp quà và ấn phẩm in cho thương hiệu làm đẹp và nông sản.'}),
   u(L,'ntk','Hoàng Lan E','hoanglane','0900000014',{spec:'UI/UX & Banner',status:'Chờ duyệt',created:ago(2),bio:'Sinh viên năm cuối ngành thiết kế đồ họa.'}),
   u(Q,'ntk','Đỗ Quốc H','doquoch','0900000015',{spec:'Thiết kế poster',status:'Tạm khóa',lockReason:'Trễ hạn nhiều đơn liên tiếp'}),
-  u(C,'qtv','Trần Bình C','admin','0900000021')];
+  u(C,'qtv','Quản trị viên','admin','0900000021')];
  const ds=(id,k,title,style,topic,designer,n,tags,desc,status='Công khai')=>({id,g:{k},title,style,topic,designer,date:ago(n),tags,desc,status,mocks:[...MOCKS],rev:0,note:'',reason:''});
  const designs=[
   ds('m1','caphe','Logo quán cà phê tone nâu trầm retro, quý phái','Cổ điển','Quán cà phê',N,40,'coffee cafe nâu sang trọng','Hạt cà phê đặt giữa vòng tia như nắng sớm, hai màu nâu trầm. Dùng tốt trên cốc giấy, con dấu và biển gỗ.'),
@@ -450,7 +447,7 @@ function seed(){
    {id:2,to:A,new:1,text:'Đơn #BL-007 đã hoàn thành, mời bạn đánh giá',at:ago(5),go:'reviews-BL-007'},
    {id:3,to:B,new:1,text:'Đơn mới #BL-009 từ Đặng Ngọc G, hãy phản hồi trong 24 giờ',at:ago(0),go:'orders-BL-009'},
    {id:4,to:C,new:1,text:'Hoàng Lan E gửi hồ sơ nhà thiết kế, chờ duyệt',at:ago(2),go:'designers'}],
-  logs:[{at:ago(8,14),by:'Trần Bình C',text:'Duyệt mẫu "Logo tiệm trà chiều cổ điển"'},{at:ago(30),by:'Trần Bình C',text:'Khóa tài khoản Lý Minh K: Nhiều lần đặt đơn rồi bỏ'}],
+  logs:[{at:ago(8,14),by:'Quản trị viên',text:'Duyệt mẫu "Logo tiệm trà chiều cổ điển"'},{at:ago(30),by:'Quản trị viên',text:'Khóa tài khoản Lý Minh K: Nhiều lần đặt đơn rồi bỏ'}],
   claims:[{id:1,order:'BL-006',by:K,text:'File AI bàn giao bị thiếu lớp chữ, nhờ hệ thống hỗ trợ.',at:ago(33),status:'Đang xử lý',reply:''}],
   outs:[{id:1,ntk:B,amount:3000000,at:ago(20),status:'Đã chi trả',reason:''},{id:2,ntk:B,amount:2000000,at:ago(1),status:'Chờ duyệt',reason:''}],
   cfg:{coc:30,phi:10,luot:3,phisua:150000,vip:8000000,giam:10,mb:10,bank:'Ngân hàng Mẫu',stk:'0000 000 000',chu:'CONG TY BRANDLAB (MAU)',qr:'',banner:'',off:false,
@@ -582,6 +579,8 @@ const COMBO=()=>{const LG='Thiết kế logo',BR='Bộ nhận diện thương hi
 const PKOF={[_B]:['g1','g2','g3'],[_N]:['g4','g5'],[_P]:['g6','g7','g8']};
 function linkPack(s){const n={};s.designs.forEach(d=>{if(d.pack!==undefined)return;const L=PKOF[d.designer];if(L&&/^[mn]\d{1,2}$/.test(d.id)){n[d.designer]=(n[d.designer]??-1)+1;d.pack=L[n[d.designer]%L.length]}else d.pack=''})}
 function upgrade(s){
+ /* tài khoản quản trị là cố định: không dùng tài khoản mẫu cũ, email chỉ điền sau khi đăng nhập đúng */
+ s.users.forEach(u=>{if(u.role!=='qtv')return;u.pw='qtv';if(u.name==='Trần Bình C')u.name='Quản trị viên';if(u.email.endsWith('@example.com'))u.email=S?.users.find(x=>x.id===u.id)?.email||''});
  s.combos??=COMBO();addDossier(s);if(s.lib===3)linkPack(s);
  if(s.lib===3)return s;
  s.designs.forEach(d=>{if(TAG1[d.id])d.tags=TAG1[d.id];if(d.topic==='Giáo dục')d.topic=EDU});
@@ -672,10 +671,10 @@ let S,warned=0;
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.v===1)return upgrade(s)}catch{}return upgrade(seed())};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{if(!warned++)toast('Trình duyệt hết chỗ lưu hoặc đang chặn lưu dữ liệu. Thay đổi sẽ mất khi tải lại trang.',1)}};
 S=load();
-/* mỗi tab nhớ vai trò riêng, để mở hai tab với hai vai trò cùng lúc */
+/* mỗi tab nhớ người đăng nhập riêng, để mở hai tab với hai tài khoản cùng lúc */
 let ses='';
-const setSes=id=>{ses=id;try{sessionStorage.setItem(KEY+'-ai',id);localStorage.setItem(KEY+'-ai',id)}catch{}};
-try{ses=sessionStorage.getItem(KEY+'-ai')??localStorage.getItem(KEY+'-ai')??'';sessionStorage.setItem(KEY+'-ai',ses)}catch{}
+const setSes=id=>{ses=id;try{sessionStorage.setItem(KEY+'-tk',id);localStorage.setItem(KEY+'-tk',id)}catch{}};
+try{ses=sessionStorage.getItem(KEY+'-tk')??localStorage.getItem(KEY+'-tk')??'';sessionStorage.setItem(KEY+'-tk',ses)}catch{}
 const U=id=>S.users.find(u=>u.id===id), me=()=>U(ses), nm=id=>E(U(id)?.name||'(đã xóa)'), role=()=>me()?.role||'';
 const O=id=>S.orders.find(o=>o.id===id);
 const RN={kh:'Khách hàng',ntk:'Nhà thiết kế',qtv:'Quản trị viên'}, admins=()=>S.users.filter(u=>u.role==='qtv').map(u=>u.id);
@@ -694,7 +693,9 @@ const net=p=>Math.round(p.price*(100-(p.off||0))/100);
 const needText=c=>c.need?.vip?`dành cho khách V.I.P (đã chi từ ${vnd(S.cfg.vip)})`:c.need?.done?`cần ${c.need.done} đơn đã hoàn thành`:'';
 const allowed=(c,id)=>!c.need||(c.need.vip?isVip(id):doneN(id)>=c.need.done);
 const discount=(p,id)=>{const v=isVip(id)?S.cfg.giam:0,c=p.off||0,pct=Math.max(v,c);return {pct,amt:Math.round(p.price*pct/100),label:c>=v?`Ưu đãi ${p.name} ${pct}%`:`Ưu đãi V.I.P ${pct}%`}};
-const active=()=>S.users.filter(u=>u.role==='ntk'&&u.status==='Đang hoạt động');
+/* hồ sơ mẫu có sẵn để trang chủ không trống, không ai đăng nhập được; người đăng ký thật xếp lên trước */
+const sample=u=>u?.pw==='mau';
+const active=()=>S.users.filter(u=>u.role==='ntk'&&u.status==='Đang hoạt động').sort((a,b)=>sample(a)-sample(b));
 const shown=()=>S.designs.filter(d=>d.status==='Công khai'&&U(d.designer)?.status==='Đang hoạt động');
 const fromPrice=id=>Math.min(...S.packs.filter(p=>p.designer===id&&selling(p)).map(p=>p.price));
 const rating=id=>{const r=S.orders.filter(o=>o.designer===id&&o.review&&!o.review.hide).map(o=>o.review.rate);return r.length?(r.reduce((a,b)=>a+b)/r.length).toFixed(1).replace('.',','):''};
@@ -715,7 +716,11 @@ const ask=(title,text,fn,yes='Đồng ý',field)=>{askFn=fn;modal(title,`<form d
 
 /* mật khẩu chỉ lưu dạng đã băm, không lưu chữ gốc */
 async function hash(pw,id){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+'|'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{let h=5381;for(const c of id+'|'+pw)h=(h*33^c.charCodeAt())>>>0;return 'x'+h}}
-const pwOk=async(u,pw)=>u.pw==='mau'?pw==='123456':u.pw===await hash(pw,u.id);
+const pwOk=async(u,pw)=>u.pw===await hash(pw,u.id);
+/* tài khoản quản trị viên cố định: ở đây chỉ có dấu vân tay của email và mật khẩu, không có chữ gốc */
+const QTV={mail:'1c6c173ee353e8aac254708b6ea7ebabaaf74d213c8cc672250c541d760a3681',key:'d234dcd0bd8b1f492c3c39ba6b31949c8a86a5504eb9f45c3c89906c59147cd9'};
+async function mark_(t){try{const c=new TextEncoder(),k=await crypto.subtle.importKey('raw',c.encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:c.encode('brandlab-qtv'),iterations:310000},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return ''}}
+const admMail=async m=>await mark_('mail|'+m.toLowerCase())===QTV.mail, admOk=async(m,p)=>await mark_(m.toLowerCase()+'|'+p)===QTV.key;
 /* OTP mô phỏng: hiện mã ngay trên màn hình vì bản đồ án không gửi được email hay SMS */
 let otp;
 function askOtp(to,fn){otp={code:String(Math.floor(1e5+Math.random()*9e5)),end:Date.now()+3e5,fn};modal('Xác thực OTP',`<form data-form="otp" class="stk"><p>Nhập mã 6 số gửi đến <b>${E(to)}</b>. Mã có hiệu lực 5 phút.</p><p class="nt">Bản đồ án không gửi email. Mã của bạn: <b>${otp.code}</b></p><label class="f">Mã OTP<input id="otp-code" name="code" inputmode="numeric" maxlength="6" required autocomplete="off"></label><p class="err" role="alert"></p><button class="btn">Xác nhận</button></form>`,1)}
@@ -782,8 +787,7 @@ function header(pg){
  const nn=S.notes.filter(n=>n.to===ses&&n.new).length;
  return `<header><div><a href="#home" class="logo" aria-label="BrandLab, về trang chủ"></a><nav class="pill" aria-label="Chức năng">${NAV[u.role].map(([k,t])=>`<a href="#${k}" ${pg===k?'aria-current="page"':''}>${t}${bn(k)}</a>`).join('')}</nav><span class="sp"></span><button class="bell" data-do="menu" data-m="n" aria-label="Thông báo, ${nn} mới">${ic('bell')}${nn?`<span class="n">${nn>9?'9+':nn}</span>`:''}</button><button class="who" data-do="menu" data-m="u" aria-label="Tài khoản của ${E(u.name)}"><span><b>${E(u.name)}</b><small>ID: ${u.id}</small></span>${av(u)}</button></div><div id="menu" style="display:contents"></div></header>`;
 }
-const demo=()=>`<div class="demo"><div><span>Bản đồ án, dữ liệu mẫu. Xem với vai trò:</span>${[['','Khách vãng lai'],['12345678','Khách hàng'],['22345678','Nhà thiết kế'],['32345678','Quản trị viên']].map(([id,t])=>`<button data-do="as" data-id="${id}" aria-pressed="${ses===id}">${t}</button>`).join('')}<button class="end" data-do="guide">Hướng dẫn</button><button data-do="reset">Khôi phục dữ liệu mẫu</button></div></div>`;
-const foot=()=>`<footer><div><a href="#home" class="logo" aria-label="BrandLab"></a><span class="row" style="gap:6px 20px"><a href="#home">Mẫu thiết kế</a><a href="#${role()==='kh'?'order':'pricing'}">Gói dịch vụ</a><a href="#rules">Quy định giao dịch</a></span><span>Đồ án môn Công nghệ phần mềm, Nhóm 5</span></div></footer>`;
+const foot=()=>`<footer><div><a href="#home" class="logo" aria-label="BrandLab"></a><span class="row" style="gap:6px 20px"><a href="#home">Mẫu thiết kế</a><a href="#${role()==='kh'?'order':'pricing'}">Gói dịch vụ</a><a href="#rules">Quy định giao dịch</a><button class="lk" data-do="guide">Hướng dẫn</button></span><span>Đồ án môn Công nghệ phần mềm, Nhóm 5</span></div></footer>`;
 /* mảnh ghép dùng lại */
 const wrap=(h,extra='')=>`<main class="wrap">${h}</main>${extra}`;
 const empty=(t,b='')=>`<div class="empty"><p>${t}</p>${b}</div>`;
@@ -850,9 +854,9 @@ P.favorites=()=>{const a=shown().filter(d=>me().favs.includes(d.id));return wrap
 
 /* --- đăng nhập, đăng ký, hồ sơ --- */
 const auth=(cur,h)=>`<main class="auth"><a href="#home" class="logo" aria-label="BrandLab, về trang chủ"></a><div class="tog"><a href="#login" ${cur==='login'?'aria-current="page"':''}>Đăng nhập</a><a href="#register" ${cur==='register'?'aria-current="page"':''}>Đăng ký</a></div>${h}<p class="mute" style="text-align:center;max-width:440px">Bản đồ án: đừng dùng mật khẩu thật của bạn.</p></main>`;
-P.login=()=>auth('login',`<form data-form="login" novalidate>${inp('login-id','Số điện thoại hoặc Email','autocomplete="off"')}${inp('login-pw','Mật khẩu','type="password" autocomplete="off"')}<p class="err" role="alert"></p><button class="btn w">Đăng nhập</button><button type="button" class="lk" data-do="forgot">Quên mật khẩu</button></form><div class="box" style="width:min(100%,440px)"><h2>Tài khoản mẫu</h2><p class="mute">Bấm để điền sẵn. Mật khẩu chung: 123456</p><div class="stk" style="gap:8px">${[['nguyenvana','Khách hàng'],['levanb','Nhà thiết kế'],['admin','Quản trị viên']].map(([a,b])=>`<button class="btn l s" data-do="fill" data-m="${a}@example.com">${b}: ${a}@example.com</button>`).join('')}</div></div>`);
+P.login=()=>auth('login',`<form data-form="login" novalidate>${inp('login-id','Số điện thoại hoặc Email','autocomplete="off"')}${inp('login-pw','Mật khẩu','type="password" autocomplete="off"')}<p class="err" role="alert"></p><button class="btn w">Đăng nhập</button><button type="button" class="lk" data-do="forgot">Quên mật khẩu</button></form><p style="text-align:center;max-width:440px">Đăng nhập xong, website tự mở đúng giao diện theo vai trò của tài khoản.<br>Chưa có tài khoản? <a href="#register"><b>Đăng ký</b></a></p>`);
 P.register=r=>r==='kh'||r==='ntk'?auth('register',`<form data-form="register" data-r="${r}" novalidate><p>Đăng ký với vai trò <b>${RN[r]}</b>. <a href="#register" style="color:#fff">Đổi vai trò</a></p>${inp('reg-name','Họ tên','autocomplete="off"')}${inp('reg-mail','Email','type="email" autocomplete="off"')}${inp('reg-phone','Số điện thoại (10 chữ số)','inputmode="numeric" maxlength="10" autocomplete="off"')}${r==='ntk'?`${inp('reg-spec','Chuyên môn','placeholder="Logo, bao bì, UI/UX..." autocomplete="off"')}<div class="f2"><b>CV xin việc (bắt buộc)</b><label class="drop">${ic('up',24)}<span>Chọn 1 tệp: .pdf, .doc, .docx, .jpg, .png</span><input type="file" id="reg-cv" accept="${CVX.map(x=>'.'+x)}" data-file="regcv" aria-label="Chọn CV"></label><div id="reg-cvl" class="stk"></div></div><div class="f2"><b>Portfolio sản phẩm (ít nhất 1 tệp)</b><label class="drop">${ic('up',24)}<span>Chọn nhiều tệp: .jpg, .png, .webp, .pdf, .zip</span><input type="file" id="reg-fo" multiple accept="${FOX.map(x=>'.'+x)}" data-file="regfo" aria-label="Chọn portfolio"></label><div id="reg-fol" class="stk"></div></div>`:''}${inp('reg-pw','Mật khẩu (từ 6 ký tự)','type="password" autocomplete="off"')}${inp('reg-pw2','Xác nhận mật khẩu','type="password" autocomplete="off"')}<p class="err" role="alert"></p><button class="btn w">Đăng ký</button></form>`):auth('register',`<h1 style="margin-top:14px;text-align:center">THAM GIA VỚI VAI TRÒ</h1><div class="roles">${['kh','ntk'].map(k=>`<button data-do="go" data-h="register-${k}"><i><svg width="56%" viewBox="0 0 100 130" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="26" r="22"/><path d="M25 54H75L98 91 75 127H25L2 91Z"/></svg></i>${RN[k].toUpperCase()}</button>`).join('')}</div>`);
-P.account=()=>{const u=me(),r=u.role;return wrap(head('Hồ sơ cá nhân')+`<div class="two eq"><form class="box" data-form="profile" novalidate><div class="row">${av(u)}<div><b>${RN[r]}</b> ${tag(u.status)}<br><span class="mute">ID: ${u.id}</span></div></div><label class="f">Ảnh đại diện<input type="file" id="ac-photo" accept="image/png,image/jpeg,image/webp" data-file="photo"></label>${inp('ac-name','Họ tên',`value="${E(u.name)}"`)}${inp('ac-mail','Email',`type="email" value="${E(u.email)}"`)}${inp('ac-phone','Số điện thoại',`inputmode="numeric" maxlength="10" value="${E(u.phone)}"`)}${r==='ntk'?`${inp('ac-spec','Chuyên môn',`value="${E(u.spec)}"`)}<label class="f">Giới thiệu<textarea id="ac-bio" name="ac-bio">${E(u.bio)}</textarea></label>`:`<label class="f">Địa chỉ<input id="ac-addr" name="ac-addr" value="${E(u.addr||'')}"></label>`}<p class="err" role="alert"></p><button class="btn">Lưu hồ sơ</button></form><form class="box lav" data-form="pw" novalidate><h2>Đổi mật khẩu</h2>${inp('pw-old','Mật khẩu cũ','type="password" autocomplete="off"')}${inp('pw-new','Mật khẩu mới (từ 6 ký tự)','type="password" autocomplete="off"')}${inp('pw-new2','Xác nhận mật khẩu mới','type="password" autocomplete="off"')}<p class="err" role="alert"></p><button class="btn">Đổi mật khẩu</button></form></div>${r==='ntk'?`<div class="box" style="margin-top:20px"><h2>Hồ sơ ứng tuyển</h2><p class="mute">Quản trị viên xem CV và portfolio ở đây để duyệt tài khoản của bạn.</p>${u.ask?`<p class="nt wa">Quản trị viên yêu cầu bổ sung: ${E(u.ask)}</p>`:''}<div class="two eq">${dossier(u,'sua')}</div></div>`:''}`)};
+P.account=()=>{const u=me(),r=u.role;return wrap(head('Hồ sơ cá nhân')+`<div class="two eq"><form class="box" data-form="profile" novalidate><div class="row">${av(u)}<div><b>${RN[r]}</b> ${tag(u.status)}<br><span class="mute">ID: ${u.id}</span></div></div><label class="f">Ảnh đại diện<input type="file" id="ac-photo" accept="image/png,image/jpeg,image/webp" data-file="photo"></label>${inp('ac-name','Họ tên',`value="${E(u.name)}"`)}${inp('ac-mail','Email',`type="email" value="${E(u.email)}" ${r==='qtv'?'readonly':''}`)}${inp('ac-phone','Số điện thoại',`inputmode="numeric" maxlength="10" value="${E(u.phone)}"`)}${r==='ntk'?`${inp('ac-spec','Chuyên môn',`value="${E(u.spec)}"`)}<label class="f">Giới thiệu<textarea id="ac-bio" name="ac-bio">${E(u.bio)}</textarea></label>`:`<label class="f">Địa chỉ<input id="ac-addr" name="ac-addr" value="${E(u.addr||'')}"></label>`}<p class="err" role="alert"></p><button class="btn">Lưu hồ sơ</button></form>${r==='qtv'?'<div class="box lav"><h2>Tài khoản quản trị</h2><p>Email và mật khẩu của quản trị viên được đặt cố định cho website nên không đổi ở đây.</p></div>':`<form class="box lav" data-form="pw" novalidate><h2>Đổi mật khẩu</h2>${inp('pw-old','Mật khẩu cũ','type="password" autocomplete="off"')}${inp('pw-new','Mật khẩu mới (từ 6 ký tự)','type="password" autocomplete="off"')}${inp('pw-new2','Xác nhận mật khẩu mới','type="password" autocomplete="off"')}<p class="err" role="alert"></p><button class="btn">Đổi mật khẩu</button></form>`}</div>${r==='ntk'?`<div class="box" style="margin-top:20px"><h2>Hồ sơ ứng tuyển</h2><p class="mute">Quản trị viên xem CV và portfolio ở đây để duyệt tài khoản của bạn.</p>${u.ask?`<p class="nt wa">Quản trị viên yêu cầu bổ sung: ${E(u.ask)}</p>`:''}<div class="two eq">${dossier(u,'sua')}</div></div>`:''}`)};
 
 /* --- đặt đơn hàng --- */
 /* bước 1: chọn gói; bước 2 (#order-info): điền thông tin; bước 3: đặt cọc */
@@ -926,6 +930,7 @@ function act(o,r){
   if(o.status==='Đang phác thảo')return `<div class="nt">${o.used?'Khách yêu cầu chỉnh sửa. Xem phản hồi rồi tải bản mới.':'Đơn đang chờ bản nháp của bạn.'}</div>`;
   if(o.status==='Chờ duyệt')return `<div class="nt">Bản Đợt ${o.drafts.length} đang chờ khách duyệt. Bạn vẫn đăng bổ sung thiết kế được.</div>`;
  }
+ if(r==='qtv'&&!o.refund&&['Chờ xác nhận','Chờ khách chọn'].includes(o.status))return `<div class="nt wa"><span>${o.status==='Chờ khách chọn'?'Đơn đang cần nhà thiết kế khác.':sample(U(o.designer))?`${nm(o.designer)} là hồ sơ mẫu, chưa có người dùng. Hãy chuyển đơn cho nhà thiết kế đã đăng ký.`:`Đang chờ ${nm(o.designer)} nhận đơn.`}</span>${b('swap','Chuyển nhà thiết kế khác')}</div>`;
  if(r==='qtv'&&o.refund&&doing(o))return `<div class="nt wa"><span>Khách yêu cầu hoàn ${vnd(paidSum(o))}.</span>${b('refunded','Xác nhận đã hoàn cọc')}</div>`;
  return '';
 }
@@ -1019,7 +1024,7 @@ P.config=()=>{
  const c=S.cfg,n=(k,t,x='')=>`<label class="f">${t}<input id="c-${k}" name="${k}" type="number" min="0" required value="${c[k]}" ${x}></label>`,s=(k,t,x='')=>`<label class="f">${t}<input id="c-${k}" name="${k}" value="${E(c[k])}" ${x}></label>`;
  const cat=(k,t)=>`<div><h3>${t}</h3><div class="row" style="margin:10px 0">${S[k].map((x,i)=>`<span class="tag">${E(x)} <button type="button" class="lk" style="padding:4px" data-do="catdel" data-k="${k}" data-i="${i}" aria-label="Xóa ${E(x)}">×</button></span>`).join('')}</div><form data-form="cat" data-k="${k}" class="row" style="flex-wrap:nowrap"><input id="cat-${k}" name="text" required maxlength="30" placeholder="Thêm mục mới" aria-label="Thêm ${t}"><button class="btn s">Thêm</button></form></div>`;
  return wrap(head('Cấu hình hệ thống')+`<div class="two eq"><form class="box" data-form="cfg"><h2>Phí và quy định</h2><div class="two eq">${n('coc','Tỷ lệ đặt cọc (%)','max="100"')}${n('phi','Phí nền tảng (%)','max="100"')}${n('luot','Lượt sửa miễn phí')}${n('phisua','Phí mỗi lượt sửa thêm (đ)')}${n('vip','Mức chi để lên V.I.P (đ)')}${n('giam','Ưu đãi V.I.P (%)','max="100"')}${n('mb','Dung lượng tệp tối đa (MB)','max="50"')}</div><h2>Tài khoản nhận tiền</h2>${s('bank','Ngân hàng')}${s('stk','Số tài khoản hiển thị')}${s('chu','Chủ tài khoản')}<label class="f">Quy định khi mua hàng<textarea id="c-rules" name="rules" style="min-height:190px">${E(c.rules)}</textarea></label>${s('banner','Thông báo đầu trang','placeholder="Để trống nếu không cần"')}<label class="ck"><input type="checkbox" id="c-off" name="off" ${c.off?'checked':''}>Bật chế độ bảo trì</label><button class="btn">Lưu cấu hình</button></form>
- <div class="stk" style="gap:20px"><div class="box lav"><h2>Mã QR của công ty</h2><div class="qr">${qr()}</div><label class="drop">${ic('up',28)}<b>Đăng tải mã QR mới</b><input type="file" id="c-qr" accept="image/png,image/jpeg" data-file="qr"></label></div><div class="box">${cat('sty','Phong cách')}${cat('top','Chủ đề')}</div><div class="box"><h2>Sao lưu dữ liệu</h2><div class="row"><button class="btn" data-do="backup">Tải bản sao lưu</button><label class="btn l" style="position:relative;overflow:hidden">Phục hồi từ tệp<input type="file" id="c-back" accept=".json" data-file="back" style="position:absolute;inset:0;opacity:0"></label></div></div></div></div>`);
+ <div class="stk" style="gap:20px"><div class="box lav"><h2>Mã QR của công ty</h2><div class="qr">${qr()}</div><label class="drop">${ic('up',28)}<b>Đăng tải mã QR mới</b><input type="file" id="c-qr" accept="image/png,image/jpeg" data-file="qr"></label></div><div class="box">${cat('sty','Phong cách')}${cat('top','Chủ đề')}</div><div class="box"><h2>Sao lưu dữ liệu</h2><div class="row"><button class="btn" data-do="backup">Tải bản sao lưu</button><label class="btn l" style="position:relative;overflow:hidden">Phục hồi từ tệp<input type="file" id="c-back" accept=".json" data-file="back" style="position:absolute;inset:0;opacity:0"></label><button class="btn r" data-do="reset">Khôi phục dữ liệu mẫu</button></div><p class="mute">Khôi phục dữ liệu mẫu sẽ xóa mọi tài khoản và đơn hàng đã tạo trên trình duyệt này.</p></div></div></div>`);
 };
 P.logs=()=>{const q=bare(ui.lq);return wrap(head('Nhật ký hệ thống',`<input id="lq" data-q="lq" type="search" style="max-width:320px" placeholder="Tìm theo tên, thao tác, ngày" aria-label="Tìm nhật ký" value="${E(ui.lq)}">`)+`<div class="tb">${table(['Thời gian','Người dùng','Thao tác'],S.logs.filter(l=>bare(time(l.at)+' '+l.by+' '+l.text).includes(q)).slice(0,200).map(l=>[time(l.at),E(l.by),E(l.text)]),'padding-top:12px')}</div>`)};
 
@@ -1028,12 +1033,12 @@ let last='';
 function render(){
  ui.stale=0;
  if(ses&&!me())setSes('');
- let [pg,id]=at(),h;if(!Object.hasOwn(P,pg))pg='home';const r=role(),plain=['login','register'].includes(pg);
+ let [pg,id]=at(),h;if(!Object.hasOwn(P,pg))pg='home';const r=role();let plain=['login','register'].includes(pg);if(r&&plain){pg='home';plain=false}
  if(S.cfg.off&&r!=='qtv'&&!plain)h=wrap(empty('Website đang bảo trì, bạn quay lại sau nhé.','<a class="btn" href="#login">Quản trị viên đăng nhập</a>'));
  else if(ALLOW[pg]&&!r)h=wrap(empty('Bạn cần đăng nhập để dùng chức năng này.','<a class="btn" href="#login">Đăng nhập</a>'));
  else if(ALLOW[pg]&&!ALLOW[pg].split(' ').includes(r))h=wrap(empty(`Tài khoản ${RN[r]} không có quyền truy cập chức năng này.`,'<a class="btn" href="#home">Về trang chủ</a>'));
  else h=P[pg](id);
- $('#app').innerHTML=demo()+(plain?h:header(pg)+(S.cfg.banner?`<div class="ban">${E(S.cfg.banner)}</div>`:'')+h+foot());
+ $('#app').innerHTML=(plain?h:header(pg)+(S.cfg.banner?`<div class="ban">${E(S.cfg.banner)}</div>`:'')+h+foot());
  $$('.stack').forEach(t=>{const n=$$('thead th',t).map(x=>x.textContent);$$('tbody tr',t).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=n[i]||''))});
  const k=pg+'|'+(pg==='orders'?'':id);if(k!==last){scrollTo(0,0);last=k}
  /* đã mở đơn thì coi như đã xem thông báo của đơn đó */
@@ -1060,10 +1065,8 @@ const hlist=()=>{const h=$('#hlist');if(h)h.innerHTML=ui.hf.map((f,i)=>`<div cla
 const pack=id=>S.packs.find(x=>x.id===id), dsg=id=>S.designs.find(x=>x.id===id), oGo=o=>'orders-'+o.id;
 const X={
  close:()=>close_(),go:e=>go(e.h),
- as:e=>{setSes(e.id);ui.q='';ui.atts=[];ui.f=null;close_();go('home')},
- guide:()=>modal('Đi hết một đơn hàng từ đầu đến cuối',`<ol style="margin:0;padding-left:22px;display:grid;gap:9px"><li><b>Khách hàng:</b> bấm một mẫu, chọn Đặt dịch vụ, chọn gói, điền thông tin rồi đặt cọc.</li><li><b>Nhà thiết kế:</b> vào Trạng thái đơn hàng, bấm Nhận đơn, rồi Đăng tải bản thiết kế.</li><li><b>Khách hàng:</b> xem bản nháp có watermark, gửi feedback để sửa hoặc bấm Duyệt thiết kế này, sau đó thanh toán phần còn lại.</li><li><b>Nhà thiết kế:</b> tải file gốc lên.</li><li><b>Khách hàng:</b> tải file, bấm Hoàn tất đơn, rồi viết đánh giá.</li><li><b>Quản trị viên:</b> xem Thống kê, duyệt mẫu, duyệt gói, khóa tài khoản.</li></ol><p class="nt" style="display:block">Hãy đặt đơn với <b>Lê Văn B</b>, vì nút Nhà thiết kế ở thanh trên cùng đăng nhập bằng tài khoản này. <b>Mẹo:</b> mở website ở hai tab, một tab là Khách hàng, một tab là Nhà thiết kế, hai bên tự cập nhật cho nhau. Thanh toán, email và OTP đều là mô phỏng. Dữ liệu chỉ nằm trong trình duyệt bạn đang dùng.</p>`),
- welcome:()=>{try{if(localStorage.getItem(KEY+'-hi'))return;localStorage.setItem(KEY+'-hi','1')}catch{return}modal('Chào mừng đến với BrandLab',`<p>Website đặt dịch vụ thiết kế logo và bộ nhận diện thương hiệu. Đây là đồ án môn Công nghệ phần mềm của Nhóm 5, dùng dữ liệu mẫu nên bạn cứ bấm thử thoải mái.</p><p><b>Bạn muốn xem với vai trò nào?</b></p><div class="wel">${[['12345678','Khách hàng','Tìm mẫu, đặt đơn, duyệt thiết kế, đánh giá'],['22345678','Nhà thiết kế','Nhận đơn, đăng bản thiết kế, xem doanh thu'],['32345678','Quản trị viên','Duyệt hồ sơ và mẫu, quản lý đơn, thống kê'],['','Khách vãng lai','Xem website khi chưa đăng nhập']].map(([id,t,d])=>`<button type="button" data-do="as" data-id="${id}"><b>${t}</b><span>${d}</span></button>`).join('')}</div><p class="mute">Bạn đổi vai trò lúc nào cũng được ở thanh trên cùng. Bấm Hướng dẫn để xem cách đi hết một đơn hàng.</p>`)},
- reset:()=>ask('Khôi phục dữ liệu mẫu','Mọi thay đổi bạn đã làm trong bản đồ án sẽ mất. Dữ liệu quay về như ban đầu.',()=>{S=upgrade(seed());ui.atts=[];ui.f=null;ui.up={g:{k:'xaydung'},v:0};done('Đã khôi phục dữ liệu mẫu','home')},'Khôi phục'),
+ guide:()=>modal('Cách dùng BrandLab',`<ol style="margin:0;padding-left:22px;display:grid;gap:9px"><li><b>Khách hàng:</b> bấm Đăng ký, chọn vai trò Khách hàng, tạo tài khoản.</li><li><b>Nhà thiết kế:</b> bấm Đăng ký, chọn vai trò Nhà thiết kế, nộp CV và portfolio. Tài khoản nhận được đơn sau khi quản trị viên duyệt.</li><li><b>Quản trị viên:</b> đăng nhập bằng tài khoản quản trị, vào Tài khoản nhà thiết kế để duyệt hồ sơ.</li><li><b>Khách hàng:</b> vào Đặt đơn hàng, chọn nhà thiết kế vừa được duyệt, chọn gói, điền thông tin rồi đặt cọc.</li><li><b>Nhà thiết kế:</b> vào Trạng thái đơn hàng, bấm Nhận đơn, rồi Đăng tải bản thiết kế.</li><li><b>Khách hàng:</b> gửi feedback để sửa hoặc duyệt thiết kế, sau đó thanh toán phần còn lại.</li><li><b>Nhà thiết kế:</b> tải file gốc lên.</li><li><b>Khách hàng:</b> tải file, bấm hoàn tất đơn, rồi viết đánh giá.</li></ol><p class="nt" style="display:block"><b>Mẹo:</b> mở website ở nhiều tab của cùng một trình duyệt, mỗi tab đăng nhập một tài khoản, các tab tự cập nhật cho nhau. Thanh toán, email và OTP đều là mô phỏng. Tài khoản và đơn hàng chỉ nằm trong trình duyệt bạn đang dùng.</p>`),
+ reset:()=>ask('Khôi phục dữ liệu mẫu','Mọi tài khoản đã đăng ký, đơn hàng và thay đổi trên trình duyệt này sẽ mất. Dữ liệu quay về như ban đầu.',()=>{S=upgrade(seed());ui.atts=[];ui.f=null;ui.up={g:{k:'xaydung'},v:0};done('Đã khôi phục dữ liệu mẫu','home')},'Khôi phục'),
  menu:e=>{
   const m=$('#menu'),k=e.m;if(m.dataset.o===k&&m.innerHTML){m.innerHTML='';return}m.dataset.o=k;
   if(k==='u'){m.innerHTML=`<div class="menu" style="max-width:270px">${MORE[role()].map(([h,t])=>`<a href="#${h}">${t} ${bn(h)}</a>`).join('')}<button data-do="out">Đăng xuất</button></div>`;return}
@@ -1083,7 +1086,6 @@ const X={
  buy:e=>{if(role()!=='kh'){toast('Đăng nhập tài khoản khách hàng để đặt dịch vụ');return go('login')}ui.od=e.d||ui.od;if(e.p||e.d!==undefined){ui.op=e.p||e.s||'';const sp=pack(ui.op);if(sp)ui.pt=sp.type}ui.ot='';if(e.t)ui.f={...ui.f,desc:`Mình thích phong cách của mẫu "${e.t}". `};go(e.p?'order-info':'order')},
  rules:()=>modal('Quy định giao dịch',`<p style="white-space:pre-line">${E(S.cfg.rules)}</p>`),
  unatt:e=>{keep();ui.atts.splice(e.i,1);render()},
- fill:e=>{$('#login-id').value=e.m;$('#login-pw').value='123456'},
  forgot:()=>modal('Quên mật khẩu',`<form data-form="forgot" class="stk"><p>Nhập email hoặc số điện thoại đã đăng ký để nhận liên kết khôi phục.</p>${inp('fg-id','Email hoặc số điện thoại')}<p class="err" role="alert"></p><button class="btn">Gửi liên kết</button></form>`,1),
  fglink:e=>{if(Date.now()>+e.t)return toast('Liên kết đã hết hạn 15 phút',1);modal('Đặt mật khẩu mới',`<form data-form="fgset" data-id="${e.id}" class="stk">${inp('fg-pw','Mật khẩu mới (từ 6 ký tự)','type="password" autocomplete="off"')}${inp('fg-pw2','Xác nhận mật khẩu mới','type="password" autocomplete="off"')}<p class="err" role="alert"></p><button class="btn">Lưu mật khẩu</button></form>`,1)},
  pay:e=>{ /* thanh toán mô phỏng, không có tiền thật */
@@ -1093,7 +1095,7 @@ const X={
  },
  way:(e,b)=>{$$('[data-do=way]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pay-way').value=e.m;$('#way').hidden=e.m!=='Chuyển khoản QR'},
  drop:e=>ask('Hủy đơn','Đơn chưa đặt cọc nên sẽ hủy ngay.',()=>{cancel(O(e.id),0,'khách hủy trước khi đặt cọc');done('Đã hủy đơn')},'Hủy đơn'),
- swap:e=>{const o=O(e.id),L=active().filter(u=>u.id!==o.designer);modal('Đổi nhà thiết kế',`<form data-form="swap" data-id="${o.id}" class="stk"><p>Tiền cọc ${vnd(o.paid.coc)} và gói đã chọn được giữ nguyên.</p><label class="f">Nhà thiết kế mới<select id="sw" name="d">${opts(L.map(u=>[u.id,`${u.name}, ${u.spec}`]))}</select></label><button class="btn" ${L.length?'':'disabled'}>Gửi lại đơn</button></form>`,1)},
+ swap:e=>{const o=O(e.id),L=active().filter(u=>u.id!==o.designer);modal('Đổi nhà thiết kế',`<form data-form="swap" data-id="${o.id}" class="stk"><p>Tiền cọc ${vnd(o.paid.coc)} và gói đã chọn được giữ nguyên.</p><label class="f">Nhà thiết kế mới<select id="sw" name="d">${opts(L.map(u=>[u.id,`${u.name}, ${u.spec}${role()==='qtv'&&sample(u)?' (hồ sơ mẫu)':''}`]))}</select></label><button class="btn" ${L.length?'':'disabled'}>Gửi lại đơn</button></form>`,1)},
  refund:e=>ask('Yêu cầu hoàn cọc',`Quản trị viên sẽ chuyển lại ${vnd(paidSum(O(e.id)))} và đơn chuyển sang Đã hủy.`,()=>{const o=O(e.id);o.status='Chờ khách chọn';o.refund=1;note(admins(),`Khách yêu cầu hoàn cọc đơn #${o.id}`,oGo(o));log(`Yêu cầu hoàn cọc đơn #${o.id}`);done('Đã gửi yêu cầu hoàn cọc')},'Gửi yêu cầu'),
  refunded:e=>ask('Xác nhận đã hoàn cọc','Ghi nhận bạn đã chuyển khoản lại cho khách. Đơn sẽ chuyển sang Đã hủy.',()=>{const o=O(e.id);cancel(o,paidSum(o),'đã hoàn cọc cho khách');done('Đã ghi nhận hoàn cọc')}),
  pick:e=>{const n=+e.n,G=gsOf(O(e.id).drafts.find(x=>x.n===n)).length;ask('Xác nhận duyệt thiết kế',`Bạn chắc chắn chốt bản thiết kế <b>Đợt ${n}</b>${G>1?` <span style="white-space:nowrap">(gồm cả ${G} ảnh)</span>`:''}?</p><p>Sau khi duyệt, đơn chuyển sang bước thanh toán và bạn không gửi yêu cầu sửa được nữa.`,()=>{const o=O(e.id);o.drafts.forEach(x=>x.pick=x.n===n);o.status='Chờ thanh toán';note(o.designer,`Khách đã duyệt bản Đợt ${n} của đơn #${o.id}`,oGo(o));log(`Duyệt thiết kế Đợt ${n} đơn #${o.id}`);done('Đã duyệt thiết kế, mời bạn thanh toán phần còn lại')},'Duyệt thiết kế')},
@@ -1162,15 +1164,15 @@ const enter=u=>{setSes(u.id);log('Đăng nhập');save();close_();toast('Xin ch�
 const FM={
  ask:d=>{const f=askFn,t=String(d.get('text')||'').trim();if(d.has('text')&&!t)return toast('Bạn chưa nhập nội dung.',1);close_();f(t)},
  otp:(d,f)=>{if(Date.now()>otp.end)return bad(f,'Mã đã hết hạn. Hãy đóng hộp này và gửi lại.');if(d.get('code').trim()!==otp.code)return bad(f,'Mã OTP chưa đúng, bạn kiểm tra lại.');otp.fn()},
- login:async(d,f)=>{const k=d.get('login-id').trim().toLowerCase(),u=byLogin(k);if(!mailOk(k)&&!telOk(k))return bad(f,'Nhập đúng email hoặc số điện thoại 10 chữ số.');if(!u||!await pwOk(u,d.get('login-pw')))return bad(f,'Email, số điện thoại hoặc mật khẩu chưa đúng.');u.role==='kh'?enter(u):askOtp(u.email,()=>enter(u))},
- register:(d,f)=>{
+ login:async(d,f)=>{const k=d.get('login-id').trim().toLowerCase(),u=byLogin(k);if(!mailOk(k)&&!telOk(k))return bad(f,'Nhập đúng email hoặc số điện thoại 10 chữ số.');const pw=d.get('login-pw');if(mailOk(k)&&await admOk(k,pw)){const a=U(admins()[0]);a.email=k;return enter(a)}if(!u||!await pwOk(u,pw))return bad(f,'Email, số điện thoại hoặc mật khẩu chưa đúng.');u.role==='kh'?enter(u):askOtp(u.email,()=>enter(u))},
+ register:async(d,f)=>{
   const r=f.dataset.r,n=d.get('reg-name').trim(),m=d.get('reg-mail').trim(),t=d.get('reg-phone').trim(),p=d.get('reg-pw');
-  if(!n)return bad(f,'Bạn chưa nhập họ tên.');if(!mailOk(m))return bad(f,'Email chưa đúng định dạng.');if(!telOk(t))return bad(f,'Số điện thoại phải gồm 10 chữ số.');if(taken(m,t))return bad(f,'Email hoặc số điện thoại này đã được đăng ký.');if(p.length<6)return bad(f,'Mật khẩu cần từ 6 ký tự.');if(p!==d.get('reg-pw2'))return bad(f,'Hai mật khẩu chưa giống nhau.');if(r==='ntk'){if(!ui.reg.cv.length)return bad(f,'Bạn chưa đính kèm CV.');if(!ui.reg.folio.length)return bad(f,'Bạn chưa đính kèm portfolio, cần ít nhất 1 tệp.')}bad(f,'');
+  if(!n)return bad(f,'Bạn chưa nhập họ tên.');if(!mailOk(m))return bad(f,'Email chưa đúng định dạng.');if(!telOk(t))return bad(f,'Số điện thoại phải gồm 10 chữ số.');if(taken(m,t)||await admMail(m))return bad(f,'Email hoặc số điện thoại này đã được đăng ký.');if(p.length<6)return bad(f,'Mật khẩu cần từ 6 ký tự.');if(p!==d.get('reg-pw2'))return bad(f,'Hai mật khẩu chưa giống nhau.');if(r==='ntk'){if(!ui.reg.cv.length)return bad(f,'Bạn chưa đính kèm CV.');if(!ui.reg.folio.length)return bad(f,'Bạn chưa đính kèm portfolio, cần ít nhất 1 tệp.')}bad(f,'');
   askOtp(m,async()=>{let id;do id=(r==='kh'?'1':'2')+String(Math.floor(1e6+Math.random()*9e6));while(U(id));const u={id,role:r,name:n,email:m,phone:t,pw:await hash(p,id),status:r==='ntk'?'Chờ duyệt':'Đang hoạt động',created:Date.now(),bio:'',spec:'',favs:[]};if(r==='ntk'){u.spec=d.get('reg-spec').trim();const cv=[],fo=[];await store(ui.reg.cv,CVX,cv);await store(ui.reg.folio,FOX,fo);u.cv=cv[0]||null;u.folio=fo;ui.reg={cv:[],folio:[]}}S.users.push(u);if(r==='ntk')note(admins(),`${n} gửi hồ sơ nhà thiết kế, chờ duyệt`,'designers');enter(u)});
  },
- forgot:(d,f)=>{const u=byLogin(d.get('fg-id').trim().toLowerCase());if(!u)return bad(f,'Không tìm thấy tài khoản với thông tin này.');modal('Đã gửi liên kết khôi phục',`<p>Liên kết có hiệu lực 15 phút.</p><p class="nt">Bản đồ án không gửi email, bạn bấm trực tiếp ở đây.</p><button class="btn" data-do="fglink" data-id="${u.id}" data-t="${Date.now()+9e5}">Mở liên kết khôi phục</button>`,1)},
+ forgot:async(d,f)=>{const k=d.get('fg-id').trim().toLowerCase(),u=byLogin(k);if(u?.role==='qtv'||await admMail(k))return bad(f,'Tài khoản này không khôi phục ở đây được, bạn liên hệ nhóm phụ trách website.');if(!u||sample(u))return bad(f,'Không tìm thấy tài khoản với thông tin này.');modal('Đã gửi liên kết khôi phục',`<p>Liên kết có hiệu lực 15 phút.</p><p class="nt">Bản đồ án không gửi email, bạn bấm trực tiếp ở đây.</p><button class="btn" data-do="fglink" data-id="${u.id}" data-t="${Date.now()+9e5}">Mở liên kết khôi phục</button>`,1)},
  fgset:async(d,f)=>{const p=d.get('fg-pw');if(p.length<6)return bad(f,'Mật khẩu cần từ 6 ký tự.');if(p!==d.get('fg-pw2'))return bad(f,'Hai mật khẩu chưa giống nhau.');U(f.dataset.id).pw=await hash(p,f.dataset.id);done('Đã đặt mật khẩu mới, mời bạn đăng nhập','login')},
- profile:(d,f)=>{const u=me(),m=d.get('ac-mail').trim(),t=d.get('ac-phone').trim(),n=d.get('ac-name').trim();if(!n||!mailOk(m)||!telOk(t))return bad(f,'Kiểm tra lại họ tên, email và số điện thoại 10 chữ số.');if(taken(m,t,u.id))return bad(f,'Email hoặc số điện thoại đã có người dùng.');Object.assign(u,{name:n,email:m,phone:t});if(u.role==='ntk')Object.assign(u,{spec:d.get('ac-spec').trim(),bio:d.get('ac-bio').trim()});else u.addr=d.get('ac-addr').trim();done('Đã lưu hồ sơ')},
+ profile:(d,f)=>{const u=me(),m=u.role==='qtv'?u.email:d.get('ac-mail').trim(),t=d.get('ac-phone').trim(),n=d.get('ac-name').trim();if(!n||!mailOk(m)||!telOk(t))return bad(f,'Kiểm tra lại họ tên, email và số điện thoại 10 chữ số.');if(taken(m,t,u.id))return bad(f,'Email hoặc số điện thoại đã có người dùng.');Object.assign(u,{name:n,email:m,phone:t});if(u.role==='ntk')Object.assign(u,{spec:d.get('ac-spec').trim(),bio:d.get('ac-bio').trim()});else u.addr=d.get('ac-addr').trim();done('Đã lưu hồ sơ')},
  pw:async(d,f)=>{const u=me(),p=d.get('pw-new');if(!await pwOk(u,d.get('pw-old')))return bad(f,'Mật khẩu cũ chưa đúng.');if(p.length<6)return bad(f,'Mật khẩu mới cần từ 6 ký tự.');if(p!==d.get('pw-new2'))return bad(f,'Hai mật khẩu mới chưa giống nhau.');u.pw=await hash(p,u.id);log('Đổi mật khẩu');done('Đã đổi mật khẩu')},
  order:d=>{
   const c=S.combos.find(x=>x.id===ui.op),p=c?{...c,designer:ui.od}:pack(ui.op);if(!p||(c?c.status!=='Đang bán'||!allowed(c,ses)||U(ui.od)?.status!=='Đang hoạt động':!selling(p)))return toast('Gói này hiện không đặt được, bạn chọn gói khác nhé.',1);
@@ -1201,7 +1203,7 @@ const FM={
   const n=o.drafts.length+1;o.drafts.push({n,g:gs[0],gs,files:fl,at:Date.now(),note:txt||'Bản thiết kế bổ sung',pick:false});o.status='Chờ duyệt';note(o.customer,`${me().name} vừa cập nhật bản thiết kế Đợt ${n} (${what}) cho đơn #${o.id}`,oGo(o));log(`Tải bản thiết kế Đợt ${n} đơn #${o.id}: ${what}`);done(`Đã gửi ${what}, hệ thống tự gắn watermark lên ảnh`);
  },
  hand:(d,f)=>{const o=O(f.dataset.id);if(!ui.hf.length)return bad(f,'Bạn chưa chọn file nào.');const r=o.lack?(o.lacks??=[o.lack]).length:0,at=Date.now(),n=ui.hf.length;o.files=[...o.files,...ui.hf.map(x=>({...x,r,at}))];ui.hf=[];delete o.lack;note(o.customer,r?`Nhà thiết kế đã gửi bổ sung ${n} file cho đơn #${o.id}, mời bạn kiểm tra`:`File gốc của đơn #${o.id} đã sẵn sàng, mời bạn kiểm tra`,oGo(o));log(r?`Bổ sung ${n} file lần ${r} đơn #${o.id}`:`Bàn giao file đơn #${o.id}`);done(r?`Đã gửi bổ sung ${n} file`:'Đã bàn giao file gốc')},
- swap:(d,f)=>{const o=O(f.dataset.id);o.designer=d.get('d');o.status='Chờ xác nhận';o.sent=Date.now();delete o.need;note(o.designer,`Đơn #${o.id} được chuyển cho bạn, hãy phản hồi trong 24 giờ`,oGo(o));log(`Đổi nhà thiết kế đơn #${o.id}`);done('Đã gửi đơn cho nhà thiết kế mới')},
+ swap:(d,f)=>{const o=O(f.dataset.id);o.designer=d.get('d');o.status='Chờ xác nhận';o.sent=Date.now();delete o.need;note(o.designer,`Đơn #${o.id} được chuyển cho bạn, hãy phản hồi trong 24 giờ`,oGo(o));if(role()==='qtv')note(o.customer,`Đơn #${o.id} được chuyển cho nhà thiết kế ${U(o.designer).name}`,oGo(o));log(`Đổi nhà thiết kế đơn #${o.id}`);done('Đã gửi đơn cho nhà thiết kế mới')},
  chat:(d,f)=>{const c=S.chats.find(x=>x.id===f.dataset.id),t=d.get('text').trim();if(!t)return;c.msgs.push({by:ses,text:t,at:Date.now()});c.read[ses]=c.msgs.length;save();render();$('#chat-text')?.focus()},
  review:(d,f)=>{const o=O(f.dataset.id);o.review={rate:ui.rate,text:d.get('text').trim(),tags:[...ui.tags],at:Date.now(),hide:false};note(o.designer,`${me().name} đánh giá ${ui.rate} sao cho đơn #${o.id}`,'designer-'+o.designer);if(ui.rate<=2)note(admins(),`Đánh giá ${ui.rate} sao ở đơn #${o.id}, cần liên hệ khách`,'reviews');ui.rate=5;ui.tags.clear();done('Cảm ơn bạn đã đánh giá')},
  upload:(d,f)=>{const m=d.getAll('mock');if(m.length<5)return bad(f,'Chọn ít nhất 5 chất liệu để khách dễ hình dung.');const g=k=>d.get(k).trim(),v={title:g('title'),desc:g('desc'),tags:g('tags'),style:g('style'),topic:g('topic'),note:g('note'),pack:d.get('pack')||'',mocks:m,g:ui.up.g,date:Date.now(),status:'Chờ duyệt'},o=dsg(ui.up.id);if(o)Object.assign(o,v,{rev:o.rev+1});else S.designs.push({id:'m'+Date.now(),designer:ses,rev:0,reason:'',...v});note(admins(),`${me().name} gửi mẫu "${v.title}", chờ duyệt`,'moderation');ui.up={g:{k:'xaydung'},v:0};done('Đã gửi mẫu, chờ quản trị viên duyệt','home')},
@@ -1280,7 +1282,7 @@ setInterval(()=>{if(ses&&Date.now()-idle>18e5){setSes('');close_();render();toas
 /* giữ chữ đang gõ dở khi website được cập nhật bản mới */
 const hot=window.claude?.hot;
 document.addEventListener('input',()=>hot?.snapshot?.(()=>({od:ui.od,op:ui.op,f:$$('#app input,#app textarea').filter(x=>x.id&&!/password|file|checkbox|search/.test(x.type)).map(x=>[x.id,x.value])})));
-render();X.welcome();
+render();
 if(window.indexedDB)loadImgs().then(n=>{if(n&&['orders','reviews'].includes(at()[0])&&!$('dialog'))render()}).catch(()=>{});
 hot?.ready?.(d=>{if(d?.op){ui.od=d.od;ui.op=d.op;render()}d?.f?.forEach(([i,v])=>{const x=document.getElementById(i);if(x&&v)x.value=v})});
 
