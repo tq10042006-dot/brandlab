@@ -225,6 +225,10 @@ optgroup{font-weight:700}option{font-weight:500}
 /* màn hình chào */
 .wel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.wel button{border:0;border-radius:14px;padding:16px 18px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;display:grid;gap:4px;transition:transform .15s,background .15s}.wel button:hover{background:#fff;transform:translateY(-2px)}.wel b{font:800 17px var(--alt);color:var(--navy)}.wel span{font-size:14px;color:var(--mute)}
 footer .lk{color:#fff;padding:0;font-size:14px}
+/* nút hình mắt trong ô mật khẩu */
+.pwf{position:relative;display:block}.pwf input{width:100%;padding-right:50px!important}.pwf input::-ms-reveal{display:none}
+.eye{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:8px;background:none;color:inherit;opacity:.8;cursor:pointer;display:grid;place-items:center}.eye:hover{opacity:1}
+.pwb{display:grid;gap:5px!important}
 
 .ol.long{max-height:720px;overflow:auto}@media(max-width:860px){.ol.long{max-height:300px}}
 @media print{header,footer,.btn,form{display:none!important}body{background:#fff}}
@@ -661,6 +665,8 @@ const IC={
  check:'<path d="M5 12.500L10 17.500 19 7"/>',
  up:'<path d="M12 16V6M8 10l4-4 4 4M5 19h14"/>',
  down:'<path d="M12 5v10M8 11l4 4 4-4M5 19h14"/>',
+ eye:'<path d="M2 12C5 7 8.500 5 12 5s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M2 12C5 7 8.500 5 12 5s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>',
  lock:'<path d="M6 11h12v9H6ZM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',
  star:'<path fill="currentColor" d="M12 3l2.800 5.900 6.400.8-4.700 4.400 1.200 6.400L12 17.400l-5.700 3.100 1.200-6.400L2.800 9.700l6.400-.8Z"/>'};
 const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[n]}</svg>`;
@@ -798,7 +804,8 @@ const empty=(t,b='')=>`<div class="empty"><p>${t}</p>${b}</div>`;
 const head=(t,r='',s='')=>`<div class="head"><div><h1>${t}</h1>${s?`<p class="mute">${s}</p>`:''}</div>${r}</div>`;
 const opts=(a,v)=>a.map(x=>{const [k,t]=Array.isArray(x)?x:[x,x];return `<option value="${E(k)}" ${k===v?'selected':''}>${E(t)}</option>`}).join('');
 const chips=(a,v,key)=>`<div class="chips">${a.map(x=>`<button data-do="set" data-k="${key}" data-v="${E(x)}" aria-pressed="${x===v}">${E(x)}</button>`).join('')}</div>`;
-const inp=(id,t,x='')=>`<label class="f">${t}<input id="${id}" name="${id}" required ${x}></label>`;
+/* ô mật khẩu có thêm nút hình mắt để hiện hoặc ẩn chữ đang gõ */
+const inp=(id,t,x='')=>/type="password"/.test(x)?`<div class="f2 pwb"><label class="f" for="${id}">${t}</label><span class="pwf"><input id="${id}" name="${id}" required ${x}><button type="button" class="eye" data-do="eye" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">${ic('eye')}</button></span></div>`:`<label class="f">${t}<input id="${id}" name="${id}" required ${x}></label>`;
 const sec=t=>`<h2 style="margin:30px 0 14px">${t}</h2>`;
 const table=(cols,rows,style='')=>`<div class="scroll" style="${style}"><table class="stack"><thead><tr>${cols.map(c=>c[0]==='>'?`<th class="num">${c.slice(1)}</th>`:`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${cols[i][0]==='>'?' class="num"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const P={};
@@ -1239,6 +1246,7 @@ const regList=()=>{for(const [w,id] of [['cv','reg-cvl'],['folio','reg-fol']]){c
 const hlist=()=>{const h=$('#hlist');if(h)h.innerHTML=ui.hf.map((f,i)=>`<div class="fl"><span>${E(f.name)}</span><button type="button" class="del" data-do="hdel" data-i="${i}" aria-label="Bỏ ${E(f.name)}">×</button></div>`).join('')};
 const pack=id=>S.packs.find(x=>x.id===id), dsg=id=>S.designs.find(x=>x.id===id), oGo=o=>'orders-'+o.id;
 const X={
+ eye:(e,b)=>{const i=b.previousElementSibling,on=i.type==='password',t=on?'Ẩn mật khẩu':'Hiện mật khẩu';i.type=on?'text':'password';b.innerHTML=ic(on?'eyeoff':'eye');b.title=t;b.setAttribute('aria-label',t);i.focus();i.setSelectionRange(i.value.length,i.value.length)},
  close:()=>close_(),retry:()=>location.reload(),go:e=>go(e.h),
  guide:()=>modal('Cách dùng BrandLab',`<ol style="margin:0;padding-left:22px;display:grid;gap:9px"><li><b>Khách hàng:</b> bấm Đăng ký, chọn vai trò Khách hàng, tạo tài khoản.</li><li><b>Nhà thiết kế:</b> bấm Đăng ký, chọn vai trò Nhà thiết kế, nộp CV và portfolio. Tài khoản nhận được đơn sau khi quản trị viên duyệt.</li><li><b>Quản trị viên:</b> đăng nhập bằng tài khoản quản trị, vào Tài khoản nhà thiết kế để duyệt hồ sơ.</li><li><b>Khách hàng:</b> vào Đặt đơn hàng, chọn nhà thiết kế vừa được duyệt, chọn gói, điền thông tin rồi đặt cọc.</li><li><b>Nhà thiết kế:</b> vào Trạng thái đơn hàng, bấm Nhận đơn, rồi Đăng tải bản thiết kế.</li><li><b>Khách hàng:</b> gửi feedback để sửa hoặc duyệt thiết kế, sau đó thanh toán phần còn lại.</li><li><b>Nhà thiết kế:</b> tải file gốc lên.</li><li><b>Khách hàng:</b> tải file, bấm hoàn tất đơn, rồi viết đánh giá.</li></ol><p class="nt" style="display:block">${CL.on?'<b>Mẹo:</b> mỗi người dùng một máy, hoặc một người mở nhiều tab, mỗi tab đăng nhập một tài khoản. Các máy tự cập nhật cho nhau. ':'<b>Mẹo:</b> mở website ở nhiều tab của cùng một trình duyệt, mỗi tab đăng nhập một tài khoản, các tab tự cập nhật cho nhau.'} Thanh toán và mã OTP là mô phỏng. ${CL.on?'Tài khoản và đơn hàng dùng chung cho mọi máy.':'Tài khoản và đơn hàng chỉ nằm trong trình duyệt bạn đang dùng.'}</p>`),
  reset:()=>ask('Khôi phục dữ liệu mẫu','Mọi tài khoản đã đăng ký, đơn hàng và thay đổi trên trình duyệt này sẽ mất. Dữ liệu quay về như ban đầu.',()=>{S=upgrade(seed());ui.atts=[];ui.f=null;ui.up={g:{k:'xaydung'},v:0};done('Đã khôi phục dữ liệu mẫu','home')},'Khôi phục'),
@@ -1460,7 +1468,7 @@ let idle=Date.now();for(const n of ['pointerdown','keydown'])addEventListener(n,
 setInterval(()=>{if(ses&&Date.now()-idle>18e5){setSes('');close_();render();toast('Phiên đăng nhập đã hết hạn, mời bạn đăng nhập lại')}},3e4);
 /* giữ chữ đang gõ dở khi website được cập nhật bản mới */
 const hot=window.claude?.hot;
-document.addEventListener('input',()=>hot?.snapshot?.(()=>({od:ui.od,op:ui.op,f:$$('#app input,#app textarea').filter(x=>x.id&&!/password|file|checkbox|search/.test(x.type)).map(x=>[x.id,x.value])})));
+document.addEventListener('input',()=>hot?.snapshot?.(()=>({od:ui.od,op:ui.op,f:$$('#app input,#app textarea').filter(x=>x.id&&!x.closest('.pwf')&&!/password|file|checkbox|search/.test(x.type)).map(x=>[x.id,x.value])})));
 boot();
 hot?.ready?.(d=>{if(d?.op){ui.od=d.od;ui.op=d.op;render()}d?.f?.forEach(([i,v])=>{const x=document.getElementById(i);if(x&&v)x.value=v})});
 
