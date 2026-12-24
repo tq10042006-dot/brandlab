@@ -1,0 +1,9 @@
+firebaseConfig = {
+  apiKey: "AIzaSyA1_4HRC3kNBTBRuEWgVLbWdvsU7puOjVk",
+  authDomain: "brandlab-c5f6c.firebaseapp.com",
+  projectId: "brandlab-c5f6c",
+  storageBucket: "brandlab-c5f6c.firebasestorage.app",
+  messagingSenderId: "758637809463",
+  appId: "1:758637809463:web:4cb3f8715fa100f82e94b2",
+  measurementId: "G-THQ7BB82TG"
+};
