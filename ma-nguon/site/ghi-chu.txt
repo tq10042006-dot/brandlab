@@ -1,0 +1,1 @@
+Chạy build.py, file index.html sẽ nằm ở đây.

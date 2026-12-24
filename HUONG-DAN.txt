@@ -1,0 +1,42 @@
+BRANDLAB
+Website đặt dịch vụ thiết kế logo và bộ nhận diện thương hiệu
+Đồ án môn Công nghệ phần mềm, Nhóm 5
+
+1. MỞ WEBSITE
+- Nhấp đúp vào file index.html, hoặc mở link nhóm đã gửi.
+- Dùng Chrome, Edge, Safari hoặc Firefox bản mới. Không cần cài gì thêm.
+- Nên có mạng để hiện đúng kiểu chữ và xem được CV dạng PDF.
+
+2. ĐĂNG NHẬP
+Website có một trang đăng nhập chung. Đăng nhập xong, website tự mở giao diện theo vai trò của tài khoản.
+- Khách hàng: bấm Đăng ký > chọn vai trò Khách hàng > tạo tài khoản. Dùng được ngay.
+- Nhà thiết kế: bấm Đăng ký > chọn vai trò Nhà thiết kế > nộp CV và portfolio. Nhận được đơn sau khi quản trị viên duyệt.
+- Quản trị viên: dùng một tài khoản cố định, không đăng ký được. Email và mật khẩu do nhóm gửi riêng.
+Mã OTP hiện ngay trên màn hình, vì bản đồ án không gửi mã qua email.
+
+3. ĐI HẾT MỘT ĐƠN HÀNG (khoảng 10 phút)
+Mẹo: mỗi người dùng một máy, hoặc một người mở ba tab, mỗi tab đăng nhập một tài khoản. Các bên tự cập nhật cho nhau.
+  a. Đăng ký một tài khoản Khách hàng và một tài khoản Nhà thiết kế.
+  b. Quản trị viên: Tài khoản nhà thiết kế > Duyệt.
+  c. Khách hàng: Đặt đơn hàng > chọn nhà thiết kế vừa duyệt > chọn gói > điền thông tin > đặt cọc 30%.
+  d. Nhà thiết kế: Trạng thái đơn hàng > Nhận đơn > Đăng tải bản thiết kế.
+  e. Khách hàng: gửi feedback để sửa (3 lượt miễn phí) hoặc Duyệt thiết kế > thanh toán 70% còn lại.
+  f. Nhà thiết kế: Tải file gốc lên.
+  g. Khách hàng: tải file > hoàn tất đơn > viết đánh giá. Nếu file thiếu, bấm "File thiếu hoặc sai".
+Các nhà thiết kế có sẵn (Lê Văn B, Phong Designer...) là hồ sơ mẫu, không có người đăng nhập. Nếu lỡ đặt đơn với họ, quản trị viên mở đơn và bấm "Chuyển nhà thiết kế khác".
+
+4. CHỨC NĂNG CHÍNH
+- Khách hàng: tìm kiếm theo từ khóa, lọc theo phong cách, chủ đề, mức giá; lưu mẫu; nhắn tin; đặt đơn; theo dõi đơn; đánh giá; khiếu nại.
+- Nhà thiết kế: nộp CV và portfolio; đăng mẫu; quản lý gói; xử lý đơn; xem doanh thu; yêu cầu rút tiền.
+- Quản trị viên: duyệt hồ sơ, mẫu, gói; quản lý tài khoản và đơn hàng; hoàn cọc; xử lý khiếu nại; thống kê, xuất báo cáo; cấu hình; nhật ký; sao lưu.
+
+5. PHẦN MÔ PHỎNG
+- Thanh toán và mã OTP là mô phỏng, không có tiền thật.
+- Cuối trang có dòng "Dữ liệu dùng chung cho mọi máy" nghĩa là website đã nối kho dữ liệu chung: tài khoản, đơn hàng, thông báo giống nhau trên mọi máy, đổi mật khẩu qua email thật.
+- Dòng "Dữ liệu chỉ lưu trên máy này" nghĩa là chưa nối kho (ví dụ khi nhấp đúp file index.html). Khi đó hãy thử cả ba vai trò trên cùng một trình duyệt.
+- Khi chưa nối kho chung, quản trị viên có thể làm lại từ đầu ở Cấu hình hệ thống > Khôi phục dữ liệu mẫu.
+- Không nhập mật khẩu, số thẻ hay thông tin cá nhân thật.
+
+6. CÔNG NGHỆ
+HTML5, CSS3, JavaScript, không dùng framework. Tài khoản và dữ liệu dùng chung lưu bằng Firebase Authentication và Cloud Firestore; khi chưa nối kho thì dùng localStorage và IndexedDB của trình duyệt. Xem PDF bằng thư viện pdf.js.
+Mã nguồn từng phần nằm trong thư mục ma-nguon/src; index.html là bản ghép hoàn chỉnh.

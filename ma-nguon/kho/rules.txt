@@ -1,0 +1,96 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isAdmin() { return signedIn() && request.auth.token.email == 'EMAIL_QUAN_TRI'; }
+    function myUser() { return get(/databases/$(database)/documents/users/$(uid())).data; }
+    function myUserAfter() { return getAfter(/databases/$(database)/documents/users/$(uid())).data; }
+    function keeps(fields) { return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields); }
+
+    match /users/{id} {
+      allow read: if isAdmin() || (signedIn() && uid() == id);
+      allow create: if isAdmin() || (signedIn() && uid() == id && request.resource.data.id == id
+        && ((request.resource.data.role == 'kh' && request.resource.data.status == 'Đang hoạt động')
+         || (request.resource.data.role == 'ntk' && request.resource.data.status == 'Chờ duyệt')));
+      allow update: if isAdmin() || (signedIn() && uid() == id && keeps(['id', 'no', 'role', 'status', 'email', 'created', 'lockReason']));
+      allow delete: if isAdmin();
+    }
+    match /designers/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() || (signedIn() && uid() == id
+        && myUserAfter().role == 'ntk' && request.resource.data.status == myUserAfter().status);
+      allow delete: if isAdmin();
+    }
+    match /designs/{id} {
+      allow read: if true;
+      allow create: if isAdmin() || (signedIn() && request.resource.data.designer == uid()
+        && request.resource.data.status == 'Chờ duyệt' && myUser().role == 'ntk');
+      allow update: if isAdmin() || (signedIn() && resource.data.designer == uid()
+        && keeps(['id', 'designer']) && request.resource.data.status == 'Chờ duyệt');
+      allow delete: if isAdmin() || (signedIn() && resource.data.designer == uid());
+    }
+    match /packs/{id} {
+      allow read: if true;
+      allow create: if isAdmin() || (signedIn() && request.resource.data.designer == uid()
+        && request.resource.data.status == 'Chờ duyệt' && myUser().role == 'ntk');
+      allow update: if isAdmin() || (signedIn() && resource.data.designer == uid() && keeps(['id', 'designer'])
+        && (request.resource.data.status in ['Chờ duyệt', 'Ngừng bán']
+         || keeps(['status', 'name', 'type', 'price', 'days', 'items'])));
+      allow delete: if isAdmin();
+    }
+    match /combos/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /meta/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /orders/{id} {
+      allow read: if isAdmin() || (signedIn() && (resource.data.customer == uid() || resource.data.designer == uid()));
+      allow create: if isAdmin() || (signedIn() && request.resource.data.customer == uid()
+        && request.resource.data.status in ['Chờ đặt cọc', 'Chờ xác nhận']
+        && myUser().role == 'kh' && myUser().status == 'Đang hoạt động');
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.customer == uid() && keeps(['id', 'customer', 'pack', 'total', 'coc', 'disc', 'created']))
+        || (signedIn() && resource.data.designer == uid()
+          && keeps(['id', 'customer', 'designer', 'pack', 'total', 'coc', 'disc', 'created', 'pays', 'paid', 'extra', 'review']));
+      allow delete: if isAdmin();
+    }
+    match /reviews/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() || (signedIn() && request.resource.data.customer == uid()
+        && get(/databases/$(database)/documents/orders/$(id)).data.customer == uid());
+      allow delete: if isAdmin();
+    }
+    match /chats/{id} {
+      allow read: if signedIn() && (resource.data.kh == uid() || resource.data.ntk == uid());
+      allow create: if signedIn() && request.resource.data.kh == uid();
+      allow update: if signedIn() && (resource.data.kh == uid() || resource.data.ntk == uid()) && keeps(['id', 'kh', 'ntk']);
+    }
+    match /claims/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.by == uid());
+      allow create: if isAdmin() || (signedIn() && request.resource.data.by == uid());
+      allow update, delete: if isAdmin();
+    }
+    match /outs/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.ntk == uid());
+      allow create: if isAdmin() || (signedIn() && request.resource.data.ntk == uid() && request.resource.data.status == 'Chờ duyệt');
+      allow update, delete: if isAdmin();
+    }
+    match /notes/{id} {
+      allow read, update, delete: if isAdmin() || (signedIn() && resource.data.to == uid());
+      allow create: if signedIn();
+    }
+    match /logs/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if signedIn();
+    }
+    match /blobs/{id} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.o == uid();
+      allow delete: if isAdmin();
+    }
+  }
+}
